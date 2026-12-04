@@ -21,5 +21,5 @@ Fixes go into the latest release. Please update before reporting.
 - No network access, accounts or analytics
 - `adb` is started directly, never through a shell on your computer
 - Every command sent to a device is part of the source code
-- Actions that change a device ask for confirmation first
-- Release installers are built by GitHub Actions from tagged commits and published with SHA-256 checksums
+- Restarting a device requires confirmation; selecting APK files starts installation immediately, and toggling layout bounds applies the change immediately
+- The release workflow builds installers from tagged commits and prepares a draft release with SHA-256 checksums; installers become downloadable after the release is published
