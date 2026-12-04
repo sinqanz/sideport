@@ -91,52 +91,9 @@
 
 ## Download
 
-<table>
-  <tr>
-    <td><b>macOS</b></td>
-    <td>
-      <a href="https://github.com/sinqanz/sideport/releases/latest/download/Sideport-macos-arm64.dmg"><img src="https://img.shields.io/badge/Apple_silicon-.dmg-104B4C?style=for-the-badge&labelColor=0B3536" alt="Download for Apple silicon"></a>
-      <a href="https://github.com/sinqanz/sideport/releases/latest/download/Sideport-macos-x64.dmg"><img src="https://img.shields.io/badge/Intel-.dmg-104B4C?style=for-the-badge&labelColor=0B3536" alt="Download for Intel Macs"></a>
-    </td>
-  </tr>
-  <tr>
-    <td><b>Windows</b></td>
-    <td>
-      <a href="https://github.com/sinqanz/sideport/releases/latest/download/Sideport-windows-x64.msi"><img src="https://img.shields.io/badge/Installer-.msi-104B4C?style=for-the-badge&labelColor=0B3536" alt="Download the Windows installer"></a>
-      <a href="https://github.com/sinqanz/sideport/releases/latest/download/Sideport-windows-x64.exe"><img src="https://img.shields.io/badge/Setup-.exe-104B4C?style=for-the-badge&labelColor=0B3536" alt="Download the Windows setup"></a>
-    </td>
-  </tr>
-  <tr>
-    <td><b>Linux</b></td>
-    <td>
-      <a href="https://github.com/sinqanz/sideport/releases/latest/download/Sideport-linux-x64.deb"><img src="https://img.shields.io/badge/Debian_&_Ubuntu-.deb-104B4C?style=for-the-badge&labelColor=0B3536" alt="Download for Debian and Ubuntu"></a>
-      <a href="https://github.com/sinqanz/sideport/releases/latest/download/Sideport-linux-x64.rpm"><img src="https://img.shields.io/badge/Fedora-.rpm-104B4C?style=for-the-badge&labelColor=0B3536" alt="Download for Fedora"></a>
-    </td>
-  </tr>
-</table>
+Packaged downloads are not available yet. The [Releases page](https://github.com/sinqanz/sideport/releases) will list published installers when they are ready. For now, see [Building from source](#building-from-source).
 
-### Is it safe to install?
-
-Sideport isn't signed with a paid Apple or Microsoft developer certificate yet, so macOS and Windows show a warning the first time you open it. Instead of a certificate, you get something you can check yourself:
-
-- **The code is public.** Everything Sideport does is in this repository.
-- **The installers are built by GitHub.** Every release is built by [GitHub Actions](.github/workflows/release.yml) straight from this code, not on someone's computer.
-- **Every download can be verified.** Releases come with a `SHA256SUMS.txt` file and a GitHub build attestation that proves the file came from this repository:
-
-  ```sh
-  gh attestation verify Sideport-macos-arm64.dmg --repo sinqanz/sideport
-  ```
-
-<details>
-<summary><b>Opening Sideport the first time</b></summary>
-
-<br>
-
-- **macOS:** Open Sideport once and close the warning. Then go to **System Settings › Privacy & Security**, scroll down and click **Open Anyway**.
-- **Windows:** In the SmartScreen window, click **More info** and then **Run anyway**.
-- **Linux:** No extra steps. Install the package with `sudo apt install ./Sideport-linux-x64.deb` or `sudo dnf install ./Sideport-linux-x64.rpm`.
-
-</details>
+Before installing a future release, check its published checksums and build attestations. Packaging workflows alone do not verify that an app is safe to run.
 
 ## Getting started
 
@@ -151,7 +108,7 @@ Sideport looks for `adb` in `ANDROID_HOME`, `ANDROID_SDK_ROOT`, your `PATH` and 
 
 Sideport runs entirely on your computer. There are no accounts, no analytics and no network requests. It only talks to the `adb` program on your machine, and every command it sends to your phone is part of the source code you see here.
 
-Actions that change your phone always ask first. Found a problem? See [SECURITY.md](SECURITY.md).
+Restarting your phone requires a confirmation dialog. Selecting APK files starts installation immediately, and toggling layout bounds applies the change immediately. Found a problem? See [SECURITY.md](SECURITY.md).
 
 ## Building from source
 
