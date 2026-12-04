@@ -1,0 +1,59 @@
+name: Bug report
+description: Something in Sideport doesn't work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time to report this. The more detail you give, the faster it can be fixed.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Tell us what you did, what you expected and what happened instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Connect the phone over USB
+        2. Open Overview
+        3. Click Screenshot
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Sideport version
+      description: You can find it under Settings.
+      placeholder: "0.1.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Computer
+      options:
+        - macOS (Apple silicon)
+        - macOS (Intel)
+        - Windows
+        - Linux
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: Phone or tablet
+      placeholder: Pixel 8 Pro, Android 16
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Screenshots or logs
+      description: Anything that helps, for example a screenshot of the error.
